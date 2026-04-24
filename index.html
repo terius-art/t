@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>심플 메모 앱</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- SVG Icons (Lucide) via CDN for simplicity -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 사이드바 -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <h1>Memos</h1>
+                <button id="add-note-btn" class="icon-btn" title="새 메모 작성">
+                    <i data-lucide="plus"></i>
+                </button>
+            </div>
+            <div class="search-bar">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="search-input" placeholder="메모 검색...">
+            </div>
+            <div id="note-list" class="note-list">
+                <!-- 메모 아이템들이 여기에 렌더링됩니다 -->
+            </div>
+        </aside>
+
+        <!-- 메인 에디터 -->
+        <main class="editor-container">
+            <div id="editor-empty-state" class="empty-state glass-panel">
+                <div class="empty-state-content">
+                    <i data-lucide="book-open" class="empty-icon"></i>
+                    <p>메모를 선택하거나 새 메모를 작성해보세요.</p>
+                    <button id="empty-state-add-btn" class="primary-btn">
+                        <i data-lucide="plus"></i> 새 메모 작성
+                    </button>
+                </div>
+            </div>
+
+            <div id="editor-active-state" class="active-state hidden">
+                <div class="editor-header">
+                    <p id="editor-date" class="editor-date">마지막 수정: -</p>
+                    <button id="delete-note-btn" class="icon-btn danger" title="메모 삭제">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+                <input type="text" id="note-title-input" class="note-title-input" placeholder="제목 없는 메모">
+                <textarea id="note-content-input" class="note-content-input" placeholder="내용을 입력하세요..."></textarea>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+</body>
+</html>
